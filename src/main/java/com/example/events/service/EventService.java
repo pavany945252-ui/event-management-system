@@ -43,7 +43,7 @@ public class EventService {
 
     @Transactional
     public Event book(Long eventId, String email) {
-        Event event = events.findWithLockingById(eventId)
+        Event event = events.findByIdForUpdate(eventId)
                 .orElseThrow(() -> new IllegalArgumentException("Event not found."));
         User user = users.findByEmail(email.toLowerCase(java.util.Locale.ROOT)).orElseThrow();
         if (event.getAttendees().contains(user)) {
@@ -58,7 +58,7 @@ public class EventService {
 
     @Transactional
     public Event cancel(Long eventId, String email) {
-        Event event = events.findWithLockingById(eventId)
+        Event event = events.findByIdForUpdate(eventId)
                 .orElseThrow(() -> new IllegalArgumentException("Event not found."));
         User user = users.findByEmail(email.toLowerCase(java.util.Locale.ROOT)).orElseThrow();
         event.getAttendees().remove(user);

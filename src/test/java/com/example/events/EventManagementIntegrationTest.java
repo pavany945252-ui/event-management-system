@@ -62,7 +62,9 @@ class EventManagementIntegrationTest {
                 .andExpect(status().is3xxRedirection());
         mvc.perform(get("/events")).andExpect(status().isOk()).andExpect(content().string(containsString("You are registered")));
         mvc.perform(post("/events/{id}/book", event.getId()).with(csrf()))
-                .andExpect(status().is3xxRedirection());
+                .andExpect(status().is3xxRedirection())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash()
+                        .attribute("error", "You have already booked this event."));
         mvc.perform(post("/events/{id}/cancel", event.getId()).with(csrf()))
                 .andExpect(status().is3xxRedirection());
     }
@@ -74,7 +76,9 @@ class EventManagementIntegrationTest {
         event.getAttendees().add(users.findByEmail("admin@events.com").orElseThrow());
         events.saveAndFlush(event);
         mvc.perform(post("/events/{id}/book", event.getId()).with(csrf()))
-                .andExpect(status().is3xxRedirection());
+                .andExpect(status().is3xxRedirection())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash()
+                        .attribute("error", "This event is sold out."));
         mvc.perform(get("/events")).andExpect(status().isOk()).andExpect(content().string(containsString("Sold out")));
     }
 
