@@ -1,0 +1,28 @@
+databases:
+  - name: event-management-db
+    databaseName: event_management
+    user: event_management
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: event-management-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: event-management-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: event-management-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: event-management-db
+          property: password
