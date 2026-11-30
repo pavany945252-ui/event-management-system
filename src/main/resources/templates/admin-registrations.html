@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registered users - Event Management System</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+  <div th:replace="~{fragments :: header('registrations')}"></div>
+  <p class="msg ok" th:if="${message}" th:text="${message}"></p>
+  <h2>Users registered for each event</h2>
+  <div class="empty" th:if="${events.isEmpty()}">No events yet. Create one on the Create event page.</div>
+  <div class="card" th:each="e : ${events}">
+    <div class="event">
+      <div>
+        <h3 th:text="${e.title}">Title</h3>
+        <div class="meta"><span th:text="${#temporals.format(e.eventDate, 'EEE, d MMM yyyy')}">Date</span> &middot; <span th:text="${e.venue}">Venue</span></div>
+        <span class="badge" th:text="${e.attendees.size() + ' / ' + e.capacity + ' registered'}">0 / 0</span>
+      </div>
+      <form th:action="@{/admin/events/{id}/delete(id=${e.id})}" method="post"
+            onsubmit="return confirm('Delete this event and its registrations?')">
+        <button class="danger" type="submit">Delete event</button>
+      </form>
+    </div>
+    <p class="meta" th:if="${e.attendees.isEmpty()}">No one has registered yet.</p>
+    <div class="scroll" th:unless="${e.attendees.isEmpty()}">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th></tr></thead>
+        <tbody>
+          <tr th:each="u : ${e.attendees}"><td th:text="${u.name}">Name</td><td th:text="${u.email}">email</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

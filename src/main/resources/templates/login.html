@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - Event Management System</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+  <header class="top"><h1>Event Management System</h1></header>
+  <div class="card auth">
+    <h2 style="margin-top:0">Log in</h2>
+    <p class="msg" th:if="${param.error}">Email or password is incorrect. Check both and try again.</p>
+    <p class="msg ok" th:if="${param.logout}">You have been logged out.</p>
+    <p class="msg ok" th:if="${param.registered}">Account created. Log in to see events.</p>
+    <form th:action="@{/login}" method="post">
+      <label for="username">Email</label>
+      <input id="username" name="username" type="email" required autocomplete="email">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password">
+      <div class="row" style="margin-top:16px">
+        <button class="primary" type="submit">Log in</button>
+        <a th:href="@{/register}">Create an account</a>
+      </div>
+    </form>
+    <p class="meta" style="margin-top:16px">Demo user: user@events.com / user123<br>Demo admin: admin@events.com / admin123</p>
+  </div>
+</main>
+</body>
+</html>

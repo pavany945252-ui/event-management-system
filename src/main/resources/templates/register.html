@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - Event Management System</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+  <header class="top"><h1>Event Management System</h1></header>
+  <div class="card auth">
+    <h2 style="margin-top:0">Create your account</h2>
+    <form th:action="@{/register}" th:object="${form}" method="post">
+      <label for="name">Full name</label>
+      <input id="name" th:field="*{name}" autocomplete="name">
+      <p class="msg" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+      <label for="email">Email</label>
+      <input id="email" type="email" th:field="*{email}" autocomplete="email">
+      <p class="msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+      <label for="password">Password</label>
+      <input id="password" type="password" th:field="*{password}" autocomplete="new-password">
+      <p class="msg" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" type="submit">Register</button>
+        <a th:href="@{/login}">Back to log in</a>
+      </div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

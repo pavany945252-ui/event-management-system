@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create event - Event Management System</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+  <div th:replace="~{fragments :: header('create')}"></div>
+  <p class="msg ok" th:if="${message}" th:text="${message}"></p>
+  <h2>Create an event</h2>
+  <form class="card" th:action="@{/admin/create}" th:object="${form}" method="post">
+    <div class="grid2">
+      <div>
+        <label for="title">Title</label>
+        <input id="title" th:field="*{title}">
+        <p class="msg" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date" th:field="*{date}">
+        <p class="msg" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></p>
+      </div>
+      <div>
+        <label for="venue">Venue</label>
+        <input id="venue" th:field="*{venue}">
+        <p class="msg" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}"></p>
+      </div>
+      <div>
+        <label for="capacity">Capacity</label>
+        <input id="capacity" type="number" min="1" th:field="*{capacity}">
+        <p class="msg" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="primary" type="submit">Create event</button></div>
+  </form>
+  <p class="meta"><span th:text="${count}">0</span> event(s) created so far. See who registered on the <a th:href="@{/admin/registrations}">Registered users</a> page.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${status} + ' - Event Management System'">Error</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><main><header class="top"><h1>Event Management System</h1></header><section class="card"><h2 th:text="${status} == 403 ? 'Access denied' : 'Something went wrong'">Error</h2><p th:text="${message}">The request could not be completed.</p><a th:href="@{/}">Return to the app</a></section></main></body>
+</html>

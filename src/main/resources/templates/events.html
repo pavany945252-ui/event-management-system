@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events - Event Management System</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+  <div th:replace="~{fragments :: header('events')}"></div>
+  <p class="msg ok" th:if="${message}" th:text="${message}"></p>
+  <p class="msg" th:if="${error}" th:text="${error}"></p>
+  <h2>Available events</h2>
+  <div class="empty" th:if="${events.isEmpty()}">No events yet. Check back soon.</div>
+  <div class="card event" th:each="e : ${events}">
+    <div>
+      <h3 th:text="${e.title}">Title</h3>
+      <div class="meta"><span th:text="${#temporals.format(e.eventDate, 'EEE, d MMM yyyy')}">Date</span> &middot; <span th:text="${e.venue}">Venue</span></div>
+      <span class="badge booked" th:if="${bookedIds.contains(e.id)}">You are registered</span>
+      <span class="badge full" th:if="${!bookedIds.contains(e.id) and e.seatsLeft <= 0}">Sold out</span>
+      <span class="badge" th:if="${!bookedIds.contains(e.id) and e.seatsLeft > 0}" th:text="${e.seatsLeft + ' of ' + e.capacity + ' seats left'}">Seats</span>
+    </div>
+    <form th:if="${bookedIds.contains(e.id)}" th:action="@{/events/{id}/cancel(id=${e.id})}" method="post">
+      <button type="submit">Cancel booking</button>
+    </form>
+    <form th:unless="${bookedIds.contains(e.id)}" th:action="@{/events/{id}/book(id=${e.id})}" method="post">
+      <button class="primary" type="submit" th:disabled="${e.seatsLeft <= 0}">Book event</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

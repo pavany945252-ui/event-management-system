@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header class="top" th:fragment="header(active)">
+  <div>
+    <h1>Event Management System</h1>
+    <div class="who">Signed in as <span sec:authentication="name">user</span></div>
+  </div>
+  <nav class="nav">
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/create}" th:classappend="${active == 'create'} ? 'current'">Create event</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/registrations}" th:classappend="${active == 'registrations'} ? 'current'">Registered users</a>
+    <a sec:authorize="hasRole('USER')" th:href="@{/events}" th:classappend="${active == 'events'} ? 'current'">Events</a>
+    <form th:action="@{/logout}" method="post"><button type="submit">Log out</button></form>
+  </nav>
+</header>
+</body>
+</html>
