@@ -10,6 +10,20 @@
 <main>
   <div th:replace="~{fragments :: header('create')}"></div>
   <p class="msg ok" th:if="${message}" th:text="${message}"></p>
+  <section class="dashboard-stats" aria-label="Event management summary">
+    <div class="stat-card"><span class="meta">Registered accounts</span><strong th:text="${usersCount}">0</strong></div>
+    <div class="stat-card"><span class="meta">Total bookings</span><strong th:text="${registrationCount}">0</strong></div>
+    <div class="stat-card"><span class="meta">Events created</span><strong th:text="${count}">0</strong></div>
+  </section>
+  <h2>Upcoming events</h2>
+  <div class="empty" th:if="${upcomingEvents.isEmpty()}">No upcoming events. Create an event below.</div>
+  <div class="card event" th:each="e : ${upcomingEvents}">
+    <div>
+      <h3 th:text="${e.title}">Event title</h3>
+      <div class="meta"><span th:text="${#temporals.format(e.eventDate, 'EEE, d MMM yyyy')}">Date</span> &middot; <span th:text="${e.venue}">Venue</span></div>
+    </div>
+    <span class="badge" th:text="${e.attendees.size() + ' / ' + e.capacity + ' booked'}">0 / 0 booked</span>
+  </div>
   <h2>Create an event</h2>
   <form class="card" th:action="@{/admin/create}" th:object="${form}" method="post">
     <div class="grid2">
@@ -36,7 +50,7 @@
     </div>
     <div class="row" style="margin-top:16px"><button class="primary" type="submit">Create event</button></div>
   </form>
-  <p class="meta"><span th:text="${count}">0</span> event(s) created so far. See who registered on the <a th:href="@{/admin/registrations}">Registered users</a> page.</p>
+  <p class="meta">See attendee names and manage events on the <a th:href="@{/admin/registrations}">Registered users</a> page.</p>
 </main>
 </body>
 </html>

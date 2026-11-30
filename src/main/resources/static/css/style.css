@@ -28,7 +28,11 @@ input{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--line);bo
 .badge.full{color:var(--bad);border-color:var(--bad)}
 .badge.booked{color:var(--ok);border-color:var(--ok)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat-card strong{font-size:1.65rem;line-height:1.2}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.dashboard-stats{grid-template-columns:1fr}}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}

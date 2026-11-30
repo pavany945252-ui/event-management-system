@@ -98,6 +98,21 @@ class EventManagementIntegrationTest {
 
     @Test
     @WithMockUser(username = "admin@events.com", roles = "ADMIN")
+    void adminDashboardShowsAccountBookingAndUpcomingEventCounts() throws Exception {
+        Event event = events.save(new Event("Upcoming concert", LocalDate.now().plusDays(2), "Hall", 5));
+        event.getAttendees().add(users.findByEmail("user@events.com").orElseThrow());
+        events.saveAndFlush(event);
+
+        mvc.perform(get("/admin/create"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Registered accounts")))
+                .andExpect(content().string(containsString("Total bookings")))
+                .andExpect(content().string(containsString("Upcoming concert")))
+                .andExpect(content().string(containsString("1 / 5 booked")));
+    }
+
+    @Test
+    @WithMockUser(username = "admin@events.com", roles = "ADMIN")
     void adminCanCreateValidEventAndInvalidInputIsRejected() throws Exception {
         mvc.perform(post("/admin/create").with(csrf()).param("title", "Valid event")
                         .param("date", LocalDate.now().plusDays(3).toString()).param("venue", "Online").param("capacity", "5"))
