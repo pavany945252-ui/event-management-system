@@ -18,8 +18,20 @@ public class DataSeeder {
     @Bean
     CommandLineRunner seed(UserRepository users, EventRepository events, PasswordEncoder encoder) {
         return args -> {
-            if (users.count() > 0 || events.count() > 0) return;
-            users.save(new User("Admin", "admin@events.com", encoder.encode("admin123"), "ROLE_ADMIN"));
+            String configuredAdminPassword = System.getenv("EVENTS_ADMIN_PASSWORD");
+            if (users.count() > 0 || events.count() > 0) {
+                if (configuredAdminPassword != null && !configuredAdminPassword.isBlank()) {
+                    users.findByEmail("admin@events.com").ifPresent(admin -> {
+                        admin.setPassword(encoder.encode(configuredAdminPassword));
+                        users.save(admin);
+                    });
+                }
+                return;
+            }
+            String adminPassword = configuredAdminPassword == null || configuredAdminPassword.isBlank()
+                    ? "admin123"
+                    : configuredAdminPassword;
+            users.save(new User("Admin", "admin@events.com", encoder.encode(adminPassword), "ROLE_ADMIN"));
             users.save(new User("Demo User", "user@events.com", encoder.encode("user123"), "ROLE_USER"));
             events.save(new Event("Product Launch Meetup", LocalDate.now().plusDays(7), "Bandra Hub, Mumbai", 50));
             events.save(new Event("Design Systems Workshop", LocalDate.now().plusDays(14), "Online", 2));
