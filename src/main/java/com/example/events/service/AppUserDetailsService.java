@@ -7,6 +7,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
+
 @Service
 public class AppUserDetailsService implements UserDetailsService {
 
@@ -18,12 +20,12 @@ public class AppUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        User u = users.findByEmail(email.trim().toLowerCase(java.util.Locale.ROOT))
+        User user = users.findByEmail(email.trim().toLowerCase(Locale.ROOT))
                 .orElseThrow(() -> new UsernameNotFoundException("No account for " + email));
         return org.springframework.security.core.userdetails.User
-                .withUsername(u.getEmail())
-                .password(u.getPassword())
-                .authorities(u.getRole())
+                .withUsername(user.getEmail())
+                .password(user.getPassword())
+                .authorities(user.getRole())
                 .build();
     }
 }
