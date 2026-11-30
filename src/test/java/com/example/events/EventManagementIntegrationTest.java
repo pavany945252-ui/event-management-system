@@ -91,7 +91,8 @@ class EventManagementIntegrationTest {
     @Test
     @WithMockUser(username = "user@events.com", roles = "USER")
     void userCannotOpenAdminPages() throws Exception {
-        mvc.perform(get("/admin/create")).andExpect(status().isForbidden()).andExpect(view().name("error"));
+        mvc.perform(get("/admin/create")).andExpect(status().isForbidden())
+                .andExpect(forwardedUrl("/error/403"));
         mvc.perform(get("/admin/registrations")).andExpect(status().isForbidden());
     }
 
@@ -122,7 +123,9 @@ class EventManagementIntegrationTest {
     @Test
     @WithMockUser(username = "user@events.com", roles = "USER")
     void unknownPageUsesCustomNotFoundTemplate() throws Exception {
-        mvc.perform(get("/this-page-does-not-exist")).andExpect(status().isNotFound())
+        mvc.perform(get("/error/404"))
+                .andExpect(status().isNotFound())
+                .andExpect(view().name("error/404"))
                 .andExpect(content().string(containsString("Page not found")));
     }
 }

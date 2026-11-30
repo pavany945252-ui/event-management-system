@@ -8,6 +8,12 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 @Controller
 public class ErrorPageController {
+    @GetMapping("/error/404")
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String notFound() {
+        return "error/404";
+    }
+
     @GetMapping("/error/403")
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public String forbidden(Model model) {

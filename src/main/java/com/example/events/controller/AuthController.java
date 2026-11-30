@@ -10,6 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
@@ -43,7 +44,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public String register(@Valid RegisterForm form, BindingResult result) {
+    public String register(@Valid @ModelAttribute("form") RegisterForm form, BindingResult result) {
         String email = form.getEmail() == null ? "" : form.getEmail().trim().toLowerCase(java.util.Locale.ROOT);
         form.setEmail(email);
         if (form.getName() != null) form.setName(form.getName().trim());
